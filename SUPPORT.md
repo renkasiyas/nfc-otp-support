@@ -1,4 +1,4 @@
-# Get help with NFC-OTP
+# Get help with NFC Keys
 
 
 Start with the [troubleshooting guide](README.md#troubleshooting) for setup-key errors, unfinished scans and rejected codes.
@@ -13,11 +13,11 @@ Start with the [troubleshooting guide](README.md#troubleshooting) for setup-key 
 
 
 - Your iPhone model and iOS version.
-- The NFC-OTP version shown in Settings.
+- The NFC Keys version shown in Settings.
 - What you tapped, what you expected, and the exact error message.
 - The NFC card model, if known.
 
 **Never send an OTP setup key, card passcode, device passcode, recovery code or current login code.** Crop account names and codes out of screenshots before posting.
 
 
-NFC-OTP has no copy of your card credentials and cannot recover a forgotten card passcode. Use your account provider’s recovery process if you lose access to the account.
+NFC Keys has no copy of your card credentials and cannot recover a forgotten card passcode. Use your account provider’s recovery process if you lose access to the account.
