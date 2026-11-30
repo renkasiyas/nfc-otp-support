@@ -21,6 +21,8 @@ If you enable Lock app, iOS performs Face ID, Touch ID or device-passcode authen
 
 ## Software updates
 
+While the countdown is visible, NFC Keys uses the phone's accelerometer to gently tilt its liquid edge. Motion readings stay in memory and are never saved or shared. Sensor reads stop when the screen is hidden or the app leaves the foreground; Reduce Motion keeps the edge still.
+
 
 The distributed app uses Shorebird to check for and deliver code updates. OTP card operations still work without an internet connection. Update requests include the NFC Keys app identifier, installed release and patch, platform, processor architecture and a random identifier for this installation. Update download, installation and failure events may also be sent. The service receives network information such as your IP address while handling those requests.
 
