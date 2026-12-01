@@ -1,7 +1,7 @@
 # Privacy policy
 
 
-NFC Keys, published by WEM Creative Studio, reads and writes OTP credentials and supported passkeys on NFC tags. This policy covers version 1.1 in TestFlight; the [version 1.0 policy](PRIVACY-1.0.md) remains available. You do not create an NFC Keys account. We do not receive your account names, OTP setup keys, card passcodes, card contents, passkey private keys, or generated login codes.
+NFC Keys, published by WEM Creative Studio, reads and writes OTP credentials on NFC tags on iPhone and Android. Supported passkey import and sign-in are iPhone features. This policy covers version 1.1; the [version 1.0 policy](PRIVACY-1.0.md) remains available. You do not create an NFC Keys account. We do not receive your account names, OTP setup keys, card passcodes, card contents, passkey private keys, or generated login codes.
 
 ## Card credentials
 
@@ -14,7 +14,7 @@ Scanned OTP credentials are held temporarily in memory. NFC Keys clears its acti
 ## On your phone
 
 
-NFC Keys remembers app settings and device-protected encryption keys. Biometric authentication authorizes use of the creating phone’s protected key. The operating system handles authentication; NFC Keys never receives your biometric data or device passcode. Version 1.1 has no separate app-wide biometric lock.
+NFC Keys remembers app settings and device-protected encryption keys. Biometric authentication authorizes use of the creating phone’s protected key: Secure Enclave on supported iPhones, or hardware-backed Android Keystore on supported Android phones. These keys stay on that phone and are not exported with the card. The operating system handles authentication; NFC Keys never receives your biometric data or device passcode. Version 1.1 has no separate app-wide biometric lock.
 
 After you unlock a passkey card, NFC Keys keeps its website and opaque credential/account IDs for iOS AutoFill under the generic label NFC card. The app’s metadata catalog uses complete file protection and is excluded from backups. iOS manages its own credential suggestions. Account names, OTP keys, passkey private keys, PINs and card bodies are not saved in app storage or an NFC Keys cloud account.
 
@@ -31,7 +31,7 @@ The distributed app uses Shorebird to check for and deliver code updates. OTP ca
 The install identifier is not based on your device hardware or your OTP accounts. Uninstalling the app removes its local update state. Update requests do not include card names, keys, passcodes, contents, login codes or your actions on the app’s screens. NFC Keys has no advertising or cross-app tracking.
 
 
-Shorebird’s service is described in its [privacy policy](https://shorebird.dev/privacy/) and [technical data explanation](https://docs.shorebird.dev/system/what-shorebird-collects/). Its policy governs its service retention and processing, including processing outside your country. Apple separately handles App Store and TestFlight distribution under its own privacy terms.
+Shorebird’s service is described in its [privacy policy](https://shorebird.dev/privacy/) and [technical data explanation](https://docs.shorebird.dev/system/what-shorebird-collects/). Its policy governs its service retention and processing, including processing outside your country. Apple separately handles App Store and TestFlight distribution; Google handles Google Play distribution. Each store applies its own privacy terms to its distribution services.
 
 ## Support and questions
 
@@ -42,4 +42,4 @@ If you choose to send a support report, we receive what you include. The public 
 Use that same route for questions about this policy. We may update the policy when the app’s practices change and will publish the revised date here.
 
 
-Effective November 30, 2026 · NFC Keys 1.1.0 for iPhone TestFlight
+Effective November 30, 2026 · NFC Keys 1.1.0 for iPhone and Android
