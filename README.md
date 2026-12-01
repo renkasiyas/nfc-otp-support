@@ -12,11 +12,13 @@ Use a blank, writable NDEF tag. NTAG215 or NTAG216 works for OTP; passkeys need 
 
 Use an NFC-capable phone. On Android, enable NFC in the phone’s settings. Hold the tag at the phone’s NFC antenna: near the upper back on iPhone; its position varies by Android model.
 
-## Create an OTP card
+## Create an OTP card (build 9)
 
 1. Tap **Create card**. Enter an account name and the long setup key from your account’s two-factor settings, or its `otpauth://totp/` link. A changing login code is not a setup key.
-2. Choose **PIN** or the offered biometric option. For PIN, tap **Set card PIN**, enter six digits and confirm them.
-3. Tap **Write card**. Hold the tag steady at the phone’s NFC antenna until **Card ready** appears. Replacing contents requires the replacement switch.
+2. Choose **PIN** or the offered biometric option.
+3. Tap **Write card**. For PIN, choose six digits and confirm them; NFC writing starts only after confirmation. Hold the tag steady at the phone’s NFC antenna until **Card ready** appears. Replacing contents requires the replacement switch.
+
+Canceling PIN setup keeps the form and does not start a tag write. In build 8, use **Set card PIN** before **Write card**.
 
 Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning, Write another card and Create custom TOTP are planned for the following build.
 
