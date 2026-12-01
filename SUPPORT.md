@@ -15,9 +15,10 @@ Start with the [troubleshooting guide](README.md#troubleshooting) for setup-key 
 - Your iPhone model and iOS version.
 - The NFC Keys version shown in Settings.
 - What you tapped, what you expected, and the exact error message.
-- The NFC card model, if known.
+- The NFC tag model, if known.
+- For passkey import, the exporting password manager and its version. Never attach an exported credential file.
 
-**Never send an OTP setup key, card passcode, device passcode, recovery code or current login code.** Crop account names and codes out of screenshots before posting.
+**Never send an OTP setup key, passkey private key, card contents, card PIN, device passcode, recovery code or current login code.** Crop account names and codes out of screenshots before posting.
 
 
 NFC Keys has no copy of your card credentials and cannot recover a forgotten card passcode. Use your account provider’s recovery process if you lose access to the account.
