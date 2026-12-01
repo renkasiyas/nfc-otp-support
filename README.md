@@ -12,15 +12,27 @@ Use a blank, writable NDEF tag. NTAG215 or NTAG216 works for OTP; passkeys need 
 
 Use an NFC-capable phone. On Android, enable NFC in the phone’s settings. Hold the tag at the phone’s NFC antenna: near the upper back on iPhone; its position varies by Android model.
 
-## Create an OTP card (build 9)
+## Create an OTP card (build 10)
 
-1. Tap **Create card**. Enter an account name and the long setup key from your account’s two-factor settings, or its `otpauth://totp/` link. A changing login code is not a setup key.
+1. Tap **Create card**. Use **Scan QR**, or enter an account name and the long setup key from your account’s two-factor settings or its `otpauth://totp/` link. QR scanning fills the form for review; it does not write a card. A changing login code is not a setup key.
 2. Choose **PIN** or the offered biometric option.
 3. Tap **Write card**. For PIN, choose six digits and confirm them; NFC writing starts only after confirmation. Hold the tag steady at the phone’s NFC antenna until **Card ready** appears. Replacing contents requires the replacement switch.
 
 Canceling PIN setup keeps the form and does not start a tag write. In build 8, use **Set card PIN** before **Write card**.
 
-Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning, Write another card and Create custom TOTP are planned for the following build.
+Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. Build9 uses pasted or typed setup details; the QR, custom TOTP and copy actions start in build10.
+
+## Create custom TOTP
+
+Choose **Create custom TOTP** to generate a new secret for your own codes. **Generate key** mixes brief camera and microphone samples with secure phone randomness. The progress bar fills as both samples are collected. Move the phone gently and make a little noise. Nothing is recorded to a file or sent away. **Use phone randomness only** needs neither permission.
+
+The generated setup uses SHA-256, six digits and a thirty-second period. Review it in the ordinary form, choose encryption and press **Write card**. To share the same codes with someone else, use PIN encryption and write duplicates; biometric copies still need the creating phone.
+
+## Write another card
+
+After **Card ready**, tap **Write another card** and present a blank writable tag. Copies keep the same encrypted contents and PIN or creating-phone dependency. Each write is checked and read back.
+
+Only encrypted contents are kept for this copy session. The ninety-second window renews after each verified copy. **Done**, scanning, leaving the app or expiry ends it.
 
 ## Read an OTP code
 
@@ -62,6 +74,8 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 ## Troubleshooting
 
 - **Setup key rejected:** copy the full TOTP setup key or link. HOTP and current login codes are unsupported.
+- **QR camera is dark:** uncover the lens, add light or use **Turn light on**. **Cancel** returns to your draft.
+- **Sample collection stops:** retry and allow camera/microphone access, or choose **Use phone randomness only**. No key is created from an incomplete collection.
 - **Scan did not finish:** check that the phone supports NFC, enable NFC on Android, hold the tag steady at its antenna and remove a thick case if needed.
 - **PIN rejected:** enter the tag’s PIN, not the phone’s passcode. Forgotten PINs cannot be recovered.
 - **OTP rejected by the account:** enable automatic date/time and use the fresh code before expiry.
@@ -70,4 +84,4 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 
 Never post setup keys, private keys, exported credentials, PINs, recovery codes or current login codes in [support reports](SUPPORT.md).
 
-iPhone and Android guide · NFC Keys 1.1 · Updated November 30, 2026
+iPhone and Android guide · NFC Keys 1.1 build10 · Updated December1,2026
