@@ -1,23 +1,24 @@
 # Privacy policy
 
 
-NFC Keys, published by WEM Creative Studio, reads and writes OTP credentials on NFC cards. You do not create an NFC Keys account. We do not receive your account names, OTP setup keys, card passcodes, card contents, or generated login codes.
+NFC Keys, published by WEM Creative Studio, reads and writes OTP credentials and supported passkeys on NFC tags. This policy covers version 1.1 in TestFlight; the [version 1.0 policy](PRIVACY-1.0.md) remains available. You do not create an NFC Keys account. We do not receive your account names, OTP setup keys, card passcodes, card contents, passkey private keys, or generated login codes.
 
 ## Card credentials
 
 
-Card reading, encryption, decryption and code generation happen on your phone. When you create an encrypted card, its account name and OTP setup key are written to that card in encrypted form. Those credentials are not sent to a server.
+Card reading, encryption, decryption, OTP generation and passkey signing happen on your phone. The tag holds the encrypted account label and OTP key or supported passkey. These credentials are not sent to an NFC Keys server. Passkey sign-in returns the public credential response and signature to the requesting site or app, never the private key.
 
 
-Scanned credentials are held temporarily in memory. NFC Keys clears its active card data when you tap Done, leave the app, or spend two minutes on the code screen. Unfinished Create card drafts remain in memory across app switches; leaving Create card or restarting the app discards the draft.
+Scanned OTP credentials are held temporarily in memory. NFC Keys clears its active OTP data when you tap Done, leave the app, or spend two minutes on the code screen. An unlocked passkey stays in memory for one signing attempt for up to twenty seconds across app switches; signing, expiry, End session or device lock clears it. Unfinished OTP and passkey-import drafts remain in memory across app switches; leaving setup or restarting the app discards them.
 
 ## On your phone
 
 
-NFC Keys saves app settings, including the selected color palette and whether device authentication is required. It does not save account names, OTP keys, card passcodes or card contents to the phone’s storage, a cloud account or an NFC Keys database.
+NFC Keys remembers app settings and device-protected encryption keys. Biometric authentication authorizes use of the creating phone’s protected key. The operating system handles authentication; NFC Keys never receives your biometric data or device passcode. Version 1.1 has no separate app-wide biometric lock.
 
+After you unlock a passkey card, NFC Keys keeps its website and opaque credential/account IDs for iOS AutoFill under the generic label NFC card. The app’s metadata catalog uses complete file protection and is excluded from backups. iOS manages its own credential suggestions. Account names, OTP keys, passkey private keys, PINs and card bodies are not saved in app storage or an NFC Keys cloud account.
 
-If you enable Lock app, iOS performs Face ID, Touch ID or device-passcode authentication. NFC Keys receives its success or failure, not your biometric data or device passcode. NFC access is used only for the card operation you start. Software-update files and update state are stored separately from credentials.
+Each passkey sign-in requires native device verification. NFC is used for the card operation you start. Software-update files and update state are stored separately from credentials.
 
 ## Software updates
 
@@ -39,4 +40,4 @@ If you choose to send a support report, we receive what you include. The public 
 Use that same route for questions about this policy. We may update the policy when the app’s practices change and will publish the revised date here.
 
 
-Effective November 30, 2026 · NFC Keys 1.0.0 for iPhone
+Effective November 30, 2026 · NFC Keys 1.1.0 for iPhone TestFlight
