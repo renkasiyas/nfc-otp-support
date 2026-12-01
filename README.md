@@ -16,7 +16,7 @@ Use a blank, writable NDEF tag. NTAG215 or NTAG216 works for OTP; passkeys need 
 2. Choose **PIN** or the offered biometric option. For PIN, tap **Set card PIN**, enter six digits and confirm them.
 3. Tap **Write card**. Hold the tag against the upper back of the iPhone until **Card ready** appears. Replacing contents requires the replacement switch.
 
-Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning is planned for a later build and is not included in 1.1.0+7.
+Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning, Write another card and Create custom TOTP are planned for the following build.
 
 ## Read an OTP code
 
@@ -64,4 +64,4 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 
 Never post setup keys, private keys, exported credentials, PINs, recovery codes or current login codes in [support reports](SUPPORT.md).
 
-iPhone guide · NFC Keys 1.1.0+7 TestFlight · Updated November 30, 2026
+iPhone guide · NFC Keys 1.1 TestFlight · Updated November 30, 2026
