@@ -12,7 +12,7 @@ Start with the [troubleshooting guide](README.md#troubleshooting) for setup-key 
 
 
 
-- Your iPhone model and iOS version.
+- Your iPhone or Android phone model and OS version.
 - The NFC Keys version shown in Settings.
 - What you tapped, what you expected, and the exact error message.
 - The NFC tag model, if known.

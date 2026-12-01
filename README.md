@@ -2,7 +2,7 @@
 
 [Privacy policy](PRIVACY.md) · [Support](SUPPORT.md) · [Version 1.0 guide](GUIDE-1.0.md)
 
-This guide covers NFC Keys 1.1 in TestFlight. Version 1.0 remains the OTP-only App Store submission.
+This guide covers NFC Keys 1.1 for iPhone and Android. OTP cards work on both platforms; supported passkey import and sign-in are iPhone features.
 
 Your credentials live on an NFC tag. NFC Keys opens the tag temporarily to show an OTP code or sign in with a supported passkey. Card operations work offline; the website or app still needs its usual connection for sign-in.
 
@@ -10,17 +10,19 @@ Your credentials live on an NFC tag. NFC Keys opens the tag temporarily to show 
 
 Use a blank, writable NDEF tag. NTAG215 or NTAG216 works for OTP; passkeys need NTAG216. Cards, stickers, key fobs and rings work if they contain a compatible chip. Metal surfaces need an on-metal tag. The app checks space before writing. Do not permanently lock a tag you want to update.
 
+Use an NFC-capable phone. On Android, enable NFC in the phone’s settings. Hold the tag at the phone’s NFC antenna: near the upper back on iPhone; its position varies by Android model.
+
 ## Create an OTP card
 
 1. Tap **Create card**. Enter an account name and the long setup key from your account’s two-factor settings, or its `otpauth://totp/` link. A changing login code is not a setup key.
 2. Choose **PIN** or the offered biometric option. For PIN, tap **Set card PIN**, enter six digits and confirm them.
-3. Tap **Write card**. Hold the tag against the upper back of the iPhone until **Card ready** appears. Replacing contents requires the replacement switch.
+3. Tap **Write card**. Hold the tag steady at the phone’s NFC antenna until **Card ready** appears. Replacing contents requires the replacement switch.
 
 Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning, Write another card and Create custom TOTP are planned for the following build.
 
 ## Read an OTP code
 
-Tap **Scan card**, hold the tag near the top of the iPhone and unlock it with its PIN or the creating phone’s biometric option. The background drains toward expiry; the number gently blinks during the final five seconds. Reduce Motion keeps the number steady and disables liquid tilt.
+Tap **Scan card**, hold the tag at the phone’s NFC antenna and unlock it with its PIN or the creating phone’s biometric option. The background drains toward expiry; the number gently blinks during the final five seconds. Reduce Motion keeps the number steady and disables liquid tilt.
 
 Tap **Done** when finished. OTP data also clears when you leave the app or spend two minutes on the code screen.
 
@@ -31,7 +33,9 @@ Tap **Done** when finished. OTP data also clears when you leave the app or spend
 
 Biometric enrollment changes alone do not invalidate the protected key. Someone able to enroll new biometrics with the phone’s passcode can then authorize opening the card. NFC Keys does not receive your face, fingerprint or device passcode. Version 1.1 removes the separate app-wide Lock app setting.
 
-The current TestFlight’s PIN/NFC passkey journey has passed physical testing. Real Face ID encryption testing is still pending; avoid relying on that mode as your only account-access method.
+Android biometric encryption requires Android 11 or later, enrolled strong biometrics and hardware-backed key storage. If secure biometric encryption is unavailable, choose PIN for a new card.
+
+The iPhone PIN/NFC passkey journey has passed physical testing. Real Face ID encryption testing is still pending; avoid relying on that mode as your only account-access method.
 
 ## Put a passkey on a card
 
@@ -56,7 +60,7 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 ## Troubleshooting
 
 - **Setup key rejected:** copy the full TOTP setup key or link. HOTP and current login codes are unsupported.
-- **Scan did not finish:** hold the tag steady near the top of the iPhone and remove a thick case if needed.
+- **Scan did not finish:** check that the phone supports NFC, enable NFC on Android, hold the tag steady at its antenna and remove a thick case if needed.
 - **PIN rejected:** enter the tag’s PIN, not the phone’s passcode. Forgotten PINs cannot be recovered.
 - **OTP rejected by the account:** enable automatic date/time and use the fresh code before expiry.
 - **Passkey unavailable:** check iOS compatibility, enable NFC Keys for AutoFill and start the matching site’s passkey sign-in. Rescan after session expiry.
@@ -64,4 +68,4 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 
 Never post setup keys, private keys, exported credentials, PINs, recovery codes or current login codes in [support reports](SUPPORT.md).
 
-iPhone guide · NFC Keys 1.1 TestFlight · Updated November 30, 2026
+iPhone and Android guide · NFC Keys 1.1 · Updated November 30, 2026
