@@ -1,65 +1,67 @@
-# Read a code from your card
+# NFC Keys
 
-[Privacy policy](PRIVACY.md) · [Support](SUPPORT.md)
+[Privacy policy](PRIVACY.md) · [Support](SUPPORT.md) · [Version 1.0 guide](GUIDE-1.0.md)
 
+This guide covers NFC Keys 1.1 in TestFlight. Version 1.0 remains the OTP-only App Store submission.
 
-NFC Keys turns an NFC card into a temporary view of your account’s two-factor code. Your account name and setup key live on the card. Reading and creating cards work offline.
+Your credentials live on an NFC tag. NFC Keys opens the tag temporarily to show an OTP code or sign in with a supported passkey. Card operations work offline; the website or app still needs its usual connection for sign-in.
 
-## Before you start
+## Choose a tag
 
+Use a blank, writable NDEF tag. NTAG215 or NTAG216 works for OTP; passkeys need NTAG216. Cards, stickers, key fobs and rings work if they contain a compatible chip. Metal surfaces need an on-metal tag. The app checks space before writing. Do not permanently lock a tag you want to update.
 
-Use an iPhone with NFC tag reading and a writable NDEF tag. NTAG215 and NTAG216 are the intended card sizes; the app checks the available space before writing. A card is not included.
+## Create an OTP card
 
+1. Tap **Create card**. Enter an account name and the long setup key from your account’s two-factor settings, or its `otpauth://totp/` link. A changing login code is not a setup key.
+2. Choose **PIN** or the offered biometric option. For PIN, tap **Set card PIN**, enter six digits and confirm them.
+3. Tap **Write card**. Hold the tag against the upper back of the iPhone until **Card ready** appears. Replacing contents requires the replacement switch.
 
-You need the long setup key from your account’s two-factor setup, or its `otpauth://totp/` link. A changing six-digit login code is not a setup key. NFC Keys supports time-based codes, not counter-based HOTP or passkey sign-in.
+Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. QR scanning is planned for a later build and is not included in 1.1.0+7.
 
-## Create a card
+## Read an OTP code
 
+Tap **Scan card**, hold the tag near the top of the iPhone and unlock it with its PIN or the creating phone’s biometric option. The background drains toward expiry; the number gently blinks during the final five seconds. Reduce Motion keeps the number steady and disables liquid tilt.
 
+Tap **Done** when finished. OTP data also clears when you leave the app or spend two minutes on the code screen.
 
-- In NFC Keys, tap **Create card**.
-- Enter an **Account name** and paste your **Setup key**.
-- Tap **Set card passcode**. Enter six digits, then enter them again to confirm.
-- Tap **Write card**. Hold the card against the upper back of your iPhone and keep it still until the app finishes writing and checking the result.
+## Choose encryption
 
-Use a blank card for setup. Read an existing card before deciding to replace its contents. Unfinished setup stays in memory while you switch apps. Leaving Create card or restarting NFC Keys clears that draft.
+- **PIN:** portable across supported phones. A six-digit PIN can be guessed offline if someone copies the tag. It cannot be reset or recovered by NFC Keys.
+- **Face ID / device biometrics:** uses the creating phone’s protected key. The tag needs that phone and has no card-PIN fallback. Losing the phone or its protected key can prevent access. Keep your account provider’s recovery method available.
 
+Biometric enrollment changes alone do not invalidate the protected key. Someone able to enroll new biometrics with the phone’s passcode can then authorize opening the card. NFC Keys does not receive your face, fingerprint or device passcode. Version 1.1 removes the separate app-wide Lock app setting.
 
-Encrypted cards use AES-256-GCM with an Argon2id-derived key. A six-digit passcode has one million possible values: someone who copies a card can try guesses offline. Keep your card and passcode private, and keep your account provider’s recovery codes somewhere safe. NFC Keys cannot recover a forgotten card passcode.
+The current TestFlight’s PIN/NFC passkey journey has passed physical testing. Real Face ID encryption testing is still pending; avoid relying on that mode as your only account-access method.
 
-## Read a code
+## Put a passkey on a card
 
+Passkeys require an iPhone with iOS 26.4 or later and a password manager that exports compatible passkeys through Apple’s credential exchange. Android passkey sign-in is not supported.
 
+Start the export in your password manager and choose **NFC Keys**. Select a supported passkey, choose its encryption option, and write it to a writable NTAG216. Wait for **Card ready**. Creating a new passkey directly from a website is not supported.
 
-- Open NFC Keys. It starts a scan after any required device unlock. You can also tap **Scan card**.
-- Hold the card against the upper back of your iPhone.
-- Enter the card’s six-digit passcode when asked.
-- Read the current code. The countdown fills the screen behind your code and drains as it approaches expiry; the code and timer renew together.
-- Tap **Done** when finished.
+Only compatible portable P-256 passkeys can be imported. Unsupported backup state or extensions such as PRF or large-blob data can prevent import. Test sign-in before depending on the card and retain the account provider’s recovery options.
 
-Scanned card data clears on Done, when you leave the app, or after two minutes on the code screen. Scan the card again when you need another code.
+## Sign in with a passkey card
 
-## Choose colors
+Enable NFC Keys in **Settings → AutoFill & Passwords** when prompted. Scan and unlock the passkey card. From **Passkey ready**, return to the matching site or app, start passkey sign-in, choose the NFC card suggestion and complete iOS device verification.
 
-Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, Indigo, Aubergine or Graphite. Petrol is the default. The app remembers your selection and changes its icon to match; iOS displays its normal icon-change notice. Light and dark appearance follow your device.
+The signing session lasts up to twenty seconds across app switches and ends after one use. Expiry, **End session** or locking the phone clears it. If it ends too soon, scan the card again. A different site or credential cannot use that card’s session.
 
-## Lock the app
+After unlocking a passkey card, NFC Keys and iOS remember its website and opaque credential/account IDs under the generic label **NFC card**. Account names and private keys are not saved. See [Privacy](PRIVACY.md).
 
+## Colors
 
-Open **Settings** and enable **Lock app**. Complete the iPhone’s authentication prompt. NFC Keys will then require Face ID, Touch ID, or your device passcode when you return. This protects access to the app; the card passcode still protects the encrypted card.
+Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, Indigo, Aubergine or Graphite. The app remembers the choice and changes its icon. iOS displays its normal icon-change notice.
 
 ## Troubleshooting
 
+- **Setup key rejected:** copy the full TOTP setup key or link. HOTP and current login codes are unsupported.
+- **Scan did not finish:** hold the tag steady near the top of the iPhone and remove a thick case if needed.
+- **PIN rejected:** enter the tag’s PIN, not the phone’s passcode. Forgotten PINs cannot be recovered.
+- **OTP rejected by the account:** enable automatic date/time and use the fresh code before expiry.
+- **Passkey unavailable:** check iOS compatibility, enable NFC Keys for AutoFill and start the matching site’s passkey sign-in. Rescan after session expiry.
+- **Draft lost after restart:** drafts stay in memory only; enter or import it again.
 
+Never post setup keys, private keys, exported credentials, PINs, recovery codes or current login codes in [support reports](SUPPORT.md).
 
-- **“That looks like a login code”:** return to the account’s two-factor setup and copy the long setup key.
-- **Setup key rejected:** copy the complete key. Its alphabet uses A–Z and 2–7. Spaces and lowercase letters are accepted.
-- **Scan did not finish:** retry with the card near the iPhone’s upper back. Keep it still and remove a thick case if needed.
-- **Card is too small or read-only:** use a larger writable NDEF card. Do not permanently lock a card you want to update.
-- **A service rejects the code:** check that iPhone date and time are set automatically. Confirm you used that account’s current setup key.
-- **Draft disappeared after restarting:** drafts are held in memory only. Paste the setup key again; NFC Keys has no saved copy.
-
-For other problems, [contact support](SUPPORT.md). Never include your setup key, card passcode, recovery codes or current login code.
-
-
-iPhone guide · NFC Keys 1.0.0 · Updated November 30, 2026
+iPhone guide · NFC Keys 1.1.0+7 TestFlight · Updated November 30, 2026
