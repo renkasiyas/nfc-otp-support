@@ -1,6 +1,6 @@
 # Read a code from your card
 
-[Privacy policy](PRIVACY.md) · [Support](SUPPORT.md)
+[Privacy policy](PRIVACY-1.0.md) · [Support](SUPPORT.md)
 
 
 NFC Keys turns an NFC card into a temporary view of your account’s two-factor code. Your account name and setup key live on the card. Reading and creating cards work offline.
