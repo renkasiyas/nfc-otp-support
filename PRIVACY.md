@@ -11,11 +11,11 @@ Card reading, encryption, decryption, OTP generation and passkey signing happen 
 
 Scanned OTP credentials are held temporarily in memory. NFC Keys clears its active OTP data when you tap Done, leave the app, or spend two minutes on the code screen. An unlocked passkey stays in memory for one signing attempt for up to twenty seconds across app switches; signing, expiry, End session or device lock clears it. Unfinished OTP and passkey-import drafts remain in memory across app switches; leaving setup or restarting the app discards them.
 
-Starting in build10, **Write another card** retains only the verified encrypted card payload in memory for up to ninety seconds after a write. Each verified copy renews that window. Done, scanning, leaving the app or expiry clears it. This copy session retains neither a PIN nor a decrypted credential.
+Starting in build 10, **Write another card** retains only the verified encrypted card payload in memory for up to ninety seconds after a write. Each verified copy renews that window. Done, scanning, leaving the app or expiry clears it. This copy session retains neither a PIN nor a decrypted credential.
 
 ## Camera and microphone
 
-Starting in build10, **Scan QR** uses the camera to decode a TOTP setup locally and fill the creation form. QR data is not sent to a scanner service or opened as a web link.
+Starting in build 10, **Scan QR** uses the camera to decode a TOTP setup locally and fill the creation form. QR data is not sent to a scanner service or opened as a web link.
 
 **Create custom TOTP → Generate key** uses brief camera and microphone streams as additional input alongside mandatory secure phone randomness. Samples are hashed in memory; images, audio recordings and raw samples are not saved or transmitted. A visible progress bar reports collection completion, not a measured number of unpredictable bits. Canceling or leaving the app stops collection and discards the working data. Permission denial or incomplete collection offers retry or the explicit **Use phone randomness only** option, which needs neither camera nor microphone access.
 
@@ -52,4 +52,4 @@ If you choose to send a support report, we receive what you include. The public 
 Use that same route for questions about this policy. We may update the policy when the app’s practices change and will publish the revised date here.
 
 
-Effective December1,2026 · NFC Keys 1.1.0 for iPhone and Android
+Effective December 1, 2026 · NFC Keys 1.1.0 for iPhone and Android

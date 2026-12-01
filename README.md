@@ -20,7 +20,7 @@ Use an NFC-capable phone. On Android, enable NFC in the phone’s settings. Hold
 
 Canceling PIN setup keeps the form and does not start a tag write. In build 8, use **Set card PIN** before **Write card**.
 
-Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. Build9 uses pasted or typed setup details; the QR, custom TOTP and copy actions start in build10.
+Unfinished setup stays in memory across app switches. Leaving setup or restarting the app discards it. Build 9 uses pasted or typed setup details; the QR, custom TOTP and copy actions start in build 10.
 
 ## Create custom TOTP
 
@@ -84,4 +84,4 @@ Open **Settings → Color palette**. Choose Amber, Copper, Olive, Pine, Petrol, 
 
 Never post setup keys, private keys, exported credentials, PINs, recovery codes or current login codes in [support reports](SUPPORT.md).
 
-iPhone and Android guide · NFC Keys 1.1 build10 · Updated December1,2026
+iPhone and Android guide · NFC Keys 1.1 build 10 · Updated December 1, 2026
